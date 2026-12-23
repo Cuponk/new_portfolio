@@ -29,10 +29,10 @@ Visitors come from job applications, LinkedIn, and GitHub. Read closely on a lap
 ## Capabilities and Constraints
 
 - Featured projects (confirmed):
-  - **Snapcount** — NFL fantasy projections ML project. Python ML, FastAPI backend, SvelteKit frontend. Player stat projections first, game outcome predictions later. In progress (started Nov 2026). Main goal: show the model can be trusted.
+  - **Snapcount** — NFL fantasy projections ML project. Python, LightGBM, Polars, Postgres, FastAPI, SvelteKit. Live at https://snapcount-indol.vercel.app/ (started Nov 2026; weekly job live since 2026 Week 11). Projects weekly PPR points with an 80% range; game outcome predictions may come later. Main goal: show the model can be trusted.
   - **Comparator** — MLB stats comparison app for two active players (hitters and pitchers): career, season-by-season, and date-range stats, Standard/Advanced toggle. Next.js App Router, calls the MLB Stats API directly. Live at https://new-comparator.vercel.app/. ML phase (predicting next-season OBP) deferred.
   - **Well Played** — App Academy team project; Justin led a three-person SCRUM team.
-- Experience: Software Engineer, Bella Baby Photography (remote, since July 2026) — Professional Development Hub/LMS features in JavaScript, HTML/CSS, Supabase. Student Intern, Office of the Vice Chancellor and Chief of Staff, Student Affairs, UC Santa Cruz (since Oct 2026). Server, Chili's, Valencia CA (Oct 2020 – Sep 2026).
+- Experience: IT Administrator, Bella Baby Photography (remote, since July 2026) — Professional Development Hub/LMS features in JavaScript, HTML/CSS, Supabase. Student Intern, Office of the Vice Chancellor and Chief of Staff, Student Affairs, UC Santa Cruz (since Oct 2026). Server, Chili's, Valencia CA (Oct 2020 – Sep 2026).
 - Undecided: headshot.
 
 ## Brand Commitments
@@ -43,7 +43,7 @@ Standing preference (chosen Nov 2026): the conventional developer-portfolio form
 
 ## Evidence on Hand
 
-Real: project names, stacks, scopes, Comparator live URL, education timeline, internships. Absent and must not be fabricated: model accuracy/error metrics for Snapcount, user counts, GPA, awards, testimonials. Any demonstration data shown (e.g. an example projection) must be labeled illustrative.
+Real: Snapcount held-out backtest metrics (source: `pipeline/reports/backtest_summary.json` in the Snapcount repo) and its public track record at /model, project names, stacks, scopes, Comparator live URL, education timeline, internships. Absent and must not be fabricated: per-projection factor breakdowns for Snapcount (the app has none), user counts, GPA, awards, testimonials. Any demonstration data shown (e.g. an example projection) must be labeled illustrative.
 
 ## Product Principles
 

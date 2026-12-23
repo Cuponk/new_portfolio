@@ -195,7 +195,7 @@
   .list > li:last-child { border-bottom: 0; }
   .list .item-head h3 { font-size: 1.1875rem; }
 
-  /* ---------- projection explainer ---------- */
+  /* ---------- Snapcount results ---------- */
   .demo {
     margin-top: 2rem;
     background: var(--bg-raised);
@@ -221,21 +221,16 @@
   .proj-num .unit { font-size: .875rem; color: var(--ink-3); }
   .proj-num .range { margin-left: auto; font-size: .875rem; color: var(--ink-2); }
 
-  .scale { position: relative; height: 2.25rem; margin-top: .75rem; }
-  .scale .track { position: absolute; left: 0; right: 0; top: .75rem; height: .5rem; background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; }
-  .scale .band { position: absolute; top: .75rem; height: .5rem; left: 0; width: 100%; background: var(--accent); opacity: .28; border-radius: 999px; transform-origin: left; transition: transform .6s var(--ease-out), left .6s var(--ease-out); }
-  .scale .tick { position: absolute; top: .3125rem; width: 2px; height: 1.375rem; margin-left: -1px; background: var(--accent-ink); border-radius: 1px; left: 0; transition: left .6s var(--ease-out); }
-  .scale .axis { position: absolute; top: 1.625rem; left: 0; right: 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: .6875rem; color: var(--ink-3); }
-
-  .factors-h { font-size: .8125rem; font-weight: 500; color: var(--ink); margin-bottom: .75rem; }
-  .factors { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
-  .factor { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3.25rem; align-items: center; gap: .875rem; font-size: .875rem; }
-  .factor .name { color: var(--ink-2); line-height: 1.3; }
-  .factor .bar { position: relative; height: .625rem; }
-  .factor .bar::before { content: ""; position: absolute; left: 50%; top: -.25rem; bottom: -.25rem; width: 1px; background: var(--rule-strong); }
-  .factor .fill { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; border-radius: 2px; transform-origin: left; transition: transform .6s var(--ease-out), background-color .3s; }
-  .factor .fill.neg { left: 0; transform-origin: right; }
-  .factor .val { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; color: var(--ink); font-size: .8125rem; }
+  .misses-h { font-size: .8125rem; font-weight: 500; color: var(--ink); margin-bottom: .75rem; }
+  .misses { list-style: none; margin: 0; padding: 0; display: grid; gap: .625rem; }
+  .miss { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) 2.5rem; align-items: center; gap: .875rem; font-size: .875rem; line-height: 1.3; }
+  .miss .bar { height: .625rem; }
+  .miss .fill { display: block; height: 100%; background: var(--rule-strong); border-radius: 2px; transform-origin: left; transition: transform .6s var(--ease-out); }
+  .miss .val { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; font-size: .8125rem; }
+  .miss.model .name, .miss.model .val { color: var(--ink); font-weight: 500; }
+  .miss.model .fill { background: var(--accent); }
+  .cover { font-size: .875rem; }
+  .cover .mono { color: var(--ink); font-weight: 500; }
 
   .demo-note { padding: .875rem 1.25rem; background: var(--bg); border-top: 1px solid var(--rule); font-size: .8125rem; color: var(--ink-3); line-height: 1.5; }
   .demo-note strong { color: var(--ink-2); font-weight: 500; }
@@ -278,8 +273,6 @@
   }
   @media (max-width: 560px) {
     .rows li { grid-template-columns: 1fr; gap: .25rem; }
-    .factor { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: .375rem; }
-    .factor .name { grid-column: 1 / -1; }
     .proj-num .range { margin-left: 0; width: 100%; }
     .demo-top { padding: 1rem; }
     .demo-body { padding: 1.25rem 1rem 1rem; }
@@ -341,47 +334,53 @@
 
       <article class="item feature" aria-labelledby="snap-h">
         <div class="item-head">
-          <h3 id="snap-h"><a href="https://snapcount-indol.vercel.app/" target="_blank" rel="noopener">Snapcount</a> <span class="badge">In progress</span></h3>
+          <h3 id="snap-h"><a href="https://snapcount-indol.vercel.app/" target="_blank" rel="noopener">Snapcount</a> <span class="badge">Live</span></h3>
           <span class="when mono">2026</span>
         </div>
-        <p class="desc">NFL fantasy projections that show their uncertainty and the factors behind each number.</p>
+        <p class="desc">Weekly NFL fantasy projections with a range for every player. Each week it grades itself in public against two simple averages.</p>
         <ul class="stack" aria-label="Built with">
-          <li>Python</li><li>FastAPI</li><li>SvelteKit</li>
+          <li>Python</li><li>LightGBM</li><li>Polars</li><li>Postgres</li><li>FastAPI</li><li>SvelteKit</li>
         </ul>
 
         <figure class="demo" aria-labelledby="demo-h" style="margin-left:0;margin-right:0;margin-bottom:0">
           <div class="demo-top">
-            <span class="demo-title" id="demo-h">How a projection is explained</span>
-            <div class="seg" role="group" aria-label="Synthetic example player">
-              <button type="button" data-p="wr" aria-pressed="true">WR</button>
-              <button type="button" data-p="rb" aria-pressed="false">RB</button>
+            <span class="demo-title" id="demo-h">Does it beat simple averages?</span>
+            <div class="seg" role="group" aria-label="Position">
+              <button type="button" data-p="all" aria-pressed="true">All</button>
               <button type="button" data-p="qb" aria-pressed="false">QB</button>
+              <button type="button" data-p="rb" aria-pressed="false">RB</button>
+              <button type="button" data-p="wr" aria-pressed="false">WR</button>
+              <button type="button" data-p="te" aria-pressed="false">TE</button>
             </div>
           </div>
           <div class="demo-body" aria-live="polite">
-            <div>
-              <div class="proj-num">
-                <span class="big" id="p-med">14.2</span>
-                <span class="unit">projected PPR points</span>
-                <span class="range mono" id="p-range">80% range 8.1–21.6</span>
-              </div>
-              <div class="scale" aria-hidden="true">
-                <div class="track"></div>
-                <div class="band" id="p-band"></div>
-                <div class="tick" id="p-tick"></div>
-                <div class="axis"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
-              </div>
+            <div class="proj-num">
+              <span class="big" id="p-mae">3.89</span>
+              <span class="unit">PPR points, average miss</span>
+              <span class="range" id="p-edge">6% smaller than season average</span>
             </div>
             <div>
-              <p class="factors-h">What moved it, versus the player's baseline</p>
-              <ul class="factors" id="p-factors"></ul>
+              <p class="misses-h">Average miss per player-game, lower is better</p>
+              <ul class="misses" id="p-misses">
+                <li class="miss model">
+                  <span class="name">Snapcount</span><span class="bar" aria-hidden="true"><span class="fill" style="transform:scaleX(0.556)"></span></span><span class="val">3.89</span>
+                </li>
+                <li class="miss">
+                  <span class="name">Season average</span><span class="bar" aria-hidden="true"><span class="fill" style="transform:scaleX(0.590)"></span></span><span class="val">4.13</span>
+                </li>
+                <li class="miss">
+                  <span class="name">Last 3 games</span><span class="bar" aria-hidden="true"><span class="fill" style="transform:scaleX(0.616)"></span></span><span class="val">4.31</span>
+                </li>
+              </ul>
             </div>
+            <p class="cover"><span class="mono" id="p-cover">80.4%</span> of actual scores landed inside the model's 80% range.</p>
           </div>
-          <figcaption class="demo-note"><strong>Synthetic example.</strong> These players and numbers are made up to show the output Snapcount is being built to produce. They are not model results.</figcaption>
+          <figcaption class="demo-note"><strong>Held-out test, 2024–25 seasons.</strong> <span id="p-n">12,257</span> player-games, each predicted using only earlier weeks. In 2026, across all positions, it beat both averages in all 13 weeks graded through Week 14. Weeks 2–10 were backfilled with the same procedure; Weeks 11–14 were live.</figcaption>
         </figure>
 
         <div class="links">
           <a href="https://snapcount-indol.vercel.app/" target="_blank" rel="noopener">Live app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+          <a href="https://snapcount-indol.vercel.app/model" target="_blank" rel="noopener">Track record <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
           <a href="https://github.com/Cuponk/Snapcount" target="_blank" rel="noopener">GitHub <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
         </div>
       </article>
@@ -420,7 +419,7 @@
         <li>
           <span class="when mono">Jul 2026 – now</span>
           <div>
-            <h3>Software Engineer <span>Bella Baby Photography (remote)</span></h3>
+            <h3>IT Administrator <span>Bella Baby Photography (remote)</span></h3>
             <p>Building features for the company's Professional Development Hub, an internal learning platform, in JavaScript, HTML/CSS, and Supabase.</p>
           </div>
         </li>
@@ -481,58 +480,27 @@
 
 <script>
 (() => {
-  // Synthetic example data — illustrates the output format only.
-  const players = {
-    wr: { med: 14.2, lo: 8.1, hi: 21.6, f: [
-      ["Target share, last 4 games", 3.1],
-      ["Opponent pass defense", -1.4],
-      ["Implied team total", 1.0],
-      ["Snap share trend", 0.8],
-      ["Weather (wind)", -0.6] ] },
-    rb: { med: 11.6, lo: 5.4, hi: 19.3, f: [
-      ["Projected carries", 2.4],
-      ["Goal-line role", 1.7],
-      ["Opponent run defense", -2.2],
-      ["Game script (trailing)", -0.9],
-      ["Targets out of backfield", 0.7] ] },
-    qb: { med: 19.8, lo: 13.0, hi: 27.4, f: [
-      ["Pass attempts per game", 1.9],
-      ["Rushing upside", 2.6],
-      ["Opponent pressure rate", -1.8],
-      ["Implied team total", 1.2],
-      ["Top receiver questionable", -1.1] ] }
+  // Snapcount held-out backtest, 2024–25. Source: pipeline/reports/backtest_summary.json
+  // in github.com/Cuponk/Snapcount. mae = [model, season average, last 3 games].
+  const results = {
+    all: { n: 12257, mae: [3.8871, 4.1290, 4.3129], cover: 80.4 },
+    qb:  { n: 1196,  mae: [6.1081, 6.5387, 6.7247], cover: 79.8 },
+    rb:  { n: 2994,  mae: [4.0330, 4.2280, 4.4337], cover: 80.6 },
+    wr:  { n: 5010,  mae: [3.9273, 4.2009, 4.3773], cover: 80.5 },
+    te:  { n: 3057,  mae: [2.8092, 2.9713, 3.1454], cover: 80.3 }
   };
-  const MAX = 40, FMAX = 3;
+  const MAX = 7;
   const $ = id => document.getElementById(id);
-  const list = $("p-factors");
 
   function render(key) {
-    const p = players[key];
-    $("p-med").textContent = p.med.toFixed(1);
-    $("p-range").textContent = `80% range ${p.lo.toFixed(1)}–${p.hi.toFixed(1)}`;
-    const band = $("p-band");
-    band.style.left = (p.lo / MAX * 100) + "%";
-    band.style.width = "100%";
-    band.style.transform = `scaleX(${(p.hi - p.lo) / MAX})`;
-    $("p-tick").style.left = (p.med / MAX * 100) + "%";
-
-    // reuse rows so bars animate between players
-    while (list.children.length < p.f.length) {
-      const li = document.createElement("li");
-      li.className = "factor";
-      li.innerHTML = '<span class="name"></span><span class="bar" aria-hidden="true"><span class="fill"></span></span><span class="val"></span>';
-      list.appendChild(li);
-    }
-    p.f.forEach(([name, v], i) => {
-      const li = list.children[i];
-      li.querySelector(".name").textContent = name;
-      const sign = v > 0 ? "+" : "−";
-      li.querySelector(".val").textContent = sign + Math.abs(v).toFixed(1);
-      li.setAttribute("aria-label", `${name}: ${sign}${Math.abs(v).toFixed(1)} points`);
-      const fill = li.querySelector(".fill");
-      fill.classList.toggle("neg", v < 0);
-      fill.style.background = v < 0 ? "var(--neg)" : "var(--accent)";
-      fill.style.transform = `scaleX(${Math.min(Math.abs(v) / FMAX, 1)})`;
+    const { n, mae, cover } = results[key];
+    $("p-mae").textContent = mae[0].toFixed(2);
+    $("p-edge").textContent = `${Math.round((1 - mae[0] / mae[1]) * 100)}% smaller than season average`;
+    $("p-cover").textContent = cover.toFixed(1) + "%";
+    $("p-n").textContent = n.toLocaleString("en-US");
+    [...$("p-misses").children].forEach((li, i) => {
+      li.querySelector(".val").textContent = mae[i].toFixed(2);
+      li.querySelector(".fill").style.transform = `scaleX(${mae[i] / MAX})`;
     });
   }
 
@@ -542,7 +510,6 @@
       render(btn.dataset.p);
     });
   });
-  render("wr");
 
   // Highlight the section in view
   const links = [...document.querySelectorAll(".toc a")];

@@ -126,7 +126,7 @@ components:
 
 A daylight page that reads like a well-kept record: a near-white ground with the faintest cool tint, near-black ink, and one deep green that marks only what is interactive or what carries data. The form is the category-standard developer portfolio played straight: a sticky left column holding identity, status, in-page navigation and social links, and a wider right column where the path prose and the work lead. Nothing is staged; credibility comes from finish, alignment and honest labels.
 
-Density is calm and editorial. Structure is drawn with hairline rules and whitespace, not boxes; the only true container on the page is the projection explainer, which earns its panel because it is an instrument rather than a section. Type does almost all the hierarchy work with a single grotesk across every role, while a monospace face is reserved for the things a reader scans as data: dates, stacks and numbers.
+Density is calm and editorial. Structure is drawn with hairline rules and whitespace, not boxes; the only true container on the page is the results panel, which earns its panel because it is an instrument rather than a section. Type does almost all the hierarchy work with a single grotesk across every role, while a monospace face is reserved for the things a reader scans as data: dates, stacks and numbers.
 
 Motion is small and functional: one long ease-out curve drives every data change and the nav-rule growth, and all of it collapses under reduced-motion. The system rejects AI-glow theatrics (neon, glowing networks, gradients) and the hero + skills grid + equal-card-row template.
 
@@ -142,21 +142,21 @@ Motion is small and functional: one long ease-out curve drives every data change
 A cool, near-neutral daylight palette with a single deep green accent and one warm data colour.
 
 ### Primary
-- **Ledger Green** (`accent`): the one interactive and data hue. Focus outlines, link underlines on hover, the status dot, positive factor bars, the projection interval band (at 28% opacity) and the caret.
-- **Deep Ledger Green** (`accent-ink`): green as text. Link text on hover, status-pill and badge text, the median tick on the projection scale, selection text.
-- **Mint Wash** (`accent-soft`): the tint behind green text: status pill, "In progress" badge, mobile contact pill, text selection.
+- **Ledger Green** (`accent`): the one interactive and data hue. Focus outlines, link underlines on hover, the status dot, the model's error bar and the caret.
+- **Deep Ledger Green** (`accent-ink`): green as text. Link text on hover, status-pill and badge text, selection text.
+- **Mint Wash** (`accent-soft`): the tint behind green text: status pill, "Live" badge, mobile contact pill, text selection.
 
 ### Secondary
-- **Clay** (`data-negative`): negative factor bars in the projection explainer only. A data colour, never text, never UI chrome.
+- **Clay** (`data-negative`): reserved for negative values; currently unused. A data colour, never text, never UI chrome.
 
 ### Neutral
-- **Daylight Ground** (`ground`): page background, the segmented-control well, the projection track, the demo footnote band.
+- **Daylight Ground** (`ground`): page background, the segmented-control well, the demo footnote band.
 - **Paper White** (`surface-raised`): the demo panel, the active segment, stack chips; anything that sits one step above the ground.
 - **Ink** (`ink`): headings, the name, link text at rest, strong text in prose, figures.
 - **Body Ink** (`ink-body`): running prose and descriptions; the default body colour.
 - **Muted Ink** (`ink-muted`): dates, nav labels at rest, social icons at rest, axis labels, footnotes, colophon.
 - **Hairline** (`rule`): every divider and chip/panel border.
-- **Strong Hairline** (`rule-strong`): link underlines at rest, the zero line in factor bars, the scrollbar thumb.
+- **Strong Hairline** (`rule-strong`): link underlines at rest, baseline error bars, the scrollbar thumb.
 
 ### Named Rules
 **The One Green Rule.** Green appears only where something is interactive, focused, or is data. It never decorates a heading, a section or a background block.
@@ -179,7 +179,7 @@ A cool, near-neutral daylight palette with a single deep green accent and one wa
 - **Body Small** (400, 0.875rem to 0.9375rem): timeline descriptions, links rows, demo copy, status pill.
 - **Label** (600, 0.8125rem, 0.06em, uppercase): section headings. The in-page nav uses the same treatment at weight 500.
 - **Figure** (Red Hat Mono 500, 2.5rem, line-height 1, -0.04em, tabular): the projected median in the demo.
-- **Meta** (Red Hat Mono 400, 0.8125rem; stack chips at 0.75rem; axis labels at 0.6875rem): dates, tech stacks, ranges, factor values.
+- **Meta** (Red Hat Mono 400, 0.8125rem; stack chips at 0.75rem; axis labels at 0.6875rem): dates, tech stacks, error values.
 
 ### Named Rules
 **The Mono-Means-Data Rule.** Red Hat Mono is set only on dates, tech-stack names and numbers. Prose, headings and buttons are always the grotesk.
@@ -192,11 +192,11 @@ A centred shell, max 76rem wide, with a fluid gutter (clamp 1.5rem to 4rem) and 
 
 Vertical rhythm: sections are separated by a fluid section space (clamp 4.5rem to 6rem); a section heading sits 1.75rem above its content; list items are 2.25rem tall in padding; timeline rows 1.5rem. Measures are capped at 38rem for reading text.
 
-Responsive: at 900px and below the grid becomes one column, the intro un-sticks, the nav hides, section headings become sticky bars with a 90%-opaque Daylight Ground and an 8px blur, and a fixed "Contact" pill appears top right. At 560px timeline rows stack their date above the content, factor rows wrap the name onto its own line, and the segmented control goes full width.
+Responsive: at 900px and below the grid becomes one column, the intro un-sticks, the nav hides, section headings become sticky bars with a 90%-opaque Daylight Ground and an 8px blur, and a fixed "Contact" pill appears top right. At 560px timeline rows stack their date above the content and the segmented control goes full width.
 
 ## Elevation & Depth
 
-Flat by default. Depth is carried by hairlines and by the one-step tonal lift from Daylight Ground to Paper White. The only shadow on the page belongs to the projection explainer: the panel itself, and inside it the active segment of its control.
+Flat by default. Depth is carried by hairlines and by the one-step tonal lift from Daylight Ground to Paper White. The only shadow on the page belongs to the results panel: the panel itself, and inside it the active segment of its control.
 
 ### Shadow Vocabulary
 - **Instrument lift** (`box-shadow: 0 1px 2px oklch(0.22 0.015 240 / 0.04), 0 12px 32px -12px oklch(0.22 0.015 240 / 0.12)`): the demo panel only.
@@ -207,7 +207,7 @@ Flat by default. Depth is carried by hairlines and by the one-step tonal lift fr
 
 ## Shapes
 
-Soft but small. Corners scale with the object: 2px on data bars, 4px on stack chips, 6px on control buttons, 8px on control groups, 12px on the demo panel. Anything that states a status (availability, "In progress", the mobile contact link) is a full pill, and the status dot is a circle. Borders are always 1px hairlines; the projection track is a hairline-bordered pill.
+Soft but small. Corners scale with the object: 2px on data bars, 4px on stack chips, 6px on control buttons, 8px on control groups, 12px on the demo panel. Anything that states a status (availability, "Live", the mobile contact link) is a full pill, and the status dot is a circle. Borders are always 1px hairlines.
 
 ## Components
 
@@ -219,7 +219,7 @@ Quiet ink links that warm to green.
 
 ### Status Pill and Badge
 - **Status pill:** Mint Wash ground, Deep Ledger Green 0.875rem text, full pill, an 8px Ledger Green dot leading.
-- **Badge:** the same colours at 0.75rem, 500 weight, inline after a project title, used for honest status ("In progress").
+- **Badge:** the same colours at 0.75rem, 500 weight, inline after a project title, used for honest status ("Live").
 
 ### Stack Chips
 Paper White chips with a Hairline border, 4px corners, Red Hat Mono 0.75rem in Body Ink; wrapped flex row with 6px by 8px gaps.
@@ -238,8 +238,8 @@ Title row with the title left and a mono date right (baseline aligned, wrapping)
 ### Timeline Rows
 Two-column rows (8.5rem mono date, content) divided by hairlines; the title carries the role in Ink and the organisation on a second line in Body Ink at 400.
 
-### Projection Explainer (signature)
-The one raised panel: a header strip (title plus segmented control) over a body with a mono median figure, an 80% range, an interval scale (pill track, 28%-opacity green band, Deep Ledger Green median tick, mono axis) and diverging factor bars from a centre zero line (green positive, Clay negative, mono values). A Daylight Ground footnote band labels the data as synthetic. Switching players animates band, tick and bars on the long ease-out (0.6s).
+### Results Panel (signature)
+The one raised panel: a header strip (title plus segmented control) over a body with a mono average-miss figure, three error bars from zero (Ledger Green for the model, Strong Hairline for the two baselines, mono values) and a range-coverage line. A Daylight Ground footnote band states the test and its sample size. Switching positions animates bar transforms over 0.6s with the shared ease-out.
 
 ## Do's and Don'ts
 
@@ -253,7 +253,7 @@ The one raised panel: a header strip (title plus segmented control) over a body 
 
 ### Don't:
 - **Don't** box sections or projects in cards; the raised panel is reserved for an interactive instrument.
-- **Don't** add shadows outside the projection explainer.
+- **Don't** add shadows outside the results panel.
 - **Don't** use neon, glows, gradients or glowing-network imagery.
 - **Don't** build the hero + skills grid + equal-card-row template.
 - **Don't** put an uppercase label above a heading; uppercase tracked text is the section heading itself.
